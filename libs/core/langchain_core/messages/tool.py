@@ -100,7 +100,7 @@ class ToolMessage(BaseMessage, ToolOutputMixin):
         if isinstance(content, tuple):
             content = list(content)
 
-        if not isinstance(content, (str, list)):
+        if content is not None and not isinstance(content, (str, list)):
             try:
                 values["content"] = str(content)
             except ValueError as e:
